@@ -128,11 +128,12 @@ func GenIPtoCountry(csvFile, dbFile string) {
 	writer, err := mmdbwriter.New(
 		// https://pkg.go.dev/github.com/maxmind/mmdbwriter
 		mmdbwriter.Options{
-			IPVersion:    6,
-			DatabaseType: "ipinfo country.mmdb",
-			RecordSize:   24,
-			Languages:    []string{"en"},
-			Description:  map[string]string{"en": "ipinfo country.mmdb"},
+			IPVersion:             6,
+			DatabaseType:          "ipinfo country.mmdb",
+			RecordSize:            24,
+			Languages:             []string{"en"},
+			Description:           map[string]string{"en": "ipinfo country.mmdb"},
+			IncludeReservedNetworks: true,
 		},
 	)
 	if err != nil {
